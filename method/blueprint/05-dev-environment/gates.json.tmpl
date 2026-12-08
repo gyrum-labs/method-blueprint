@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "note": "Single source for the structural gates of this rebuild. check.sh executes exactly these commands from the <system-slug>-rebuild/ root, filtered by when (--intake/--delivery). Adapted from <system-slug>/project/structural-gates (intake/delivery checklist pattern).",
+  "gates": [
+    {
+      "id": "source-docs-contract",
+      "when": "intake",
+      "description": "Upstream spec docs still satisfy their own contract (links, EXP/ADR references, orientation) — the clone was not corrupted by our work.",
+      "command": "bash <system-slug>/test/docs-contract.test.sh"
+    },
+    {
+      "id": "impl-smoke",
+      "when": "delivery",
+      "description": "gofmt clean, go vet, all Go tests (-count=1), dependency-DAG gate, CLI check — in <impl-dir>/.",
+      "command": "bash <impl-dir>/scripts/smoke.sh"
+    },
+    {
+      "id": "no-panic-todo",
+      "when": "delivery",
+      "description": "Zero panic(/TODO/FIXME in non-test Go. Return errors; leave a shortcut: comment instead of a TODO. (Go stacks: keep, adjust the grep for your language.)",
+      "command": "test \"$(grep -rnE 'panic\\(|TODO|FIXME' <impl-dir> --include='*.go' | grep -v '_test.go:' | wc -l)\" -eq 0"
+    },
+    {
+      "id": "ignored-error-budget",
+      "when": "delivery",
+      "description": "Ignored-error budget: cap on '_ = ' discards in non-test code. Set the number at your current measured count on day one, then ratchet down as you fix discards — never up to pass.",
+      "command": "test \"$(grep -rn '_ = ' <impl-dir> --include='*.go' | grep -v '_test.go:' | wc -l)\" -le 18"
+    },
+    {
+      "id": "file-size-budget",
+      "when": "delivery",
+      "description": "File-size ratchet: no non-test source file over 700 lines (exceptions: name them here with their cap, e.g. a UI monolith — the cap only ever shrinks).",
+      "command": "test \"$(find <impl-dir> -name '*.go' ! -name '*_test.go' | xargs wc -l | awk '$2 != \"total\" {print $1}' | sort -rn | head -1)\" -le 700"
+    },
+    {
+      "id": "coverage-floor",
+      "when": "delivery",
+      "description": "Per-package coverage floor (start 55% for Go; exclude types-only/facade packages by editing the awk filters). Raise as coverage improves; never lower to pass.",
+      "command": "cd <impl-dir> && go test ./... -cover 2>/dev/null | awk '/coverage: [0-9]/{p=$(NF-2); sub(/%/,\"\",p); if (index($0,\"/kernel\") || index($0,\"/apps/\")) next; if (p+0 < 55) {print \"below floor:\", $0; bad=1}} END{exit bad}'"
+    }
+  ]
+}

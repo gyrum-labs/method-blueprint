@@ -1,0 +1,27 @@
+<!--
+HOW TO FILL: event contract for <SYSTEM_NAME>.
+Method: playbook 03-capture-behaviour + 07-verify-against-original.
+Define the journal record shape, export source (current system),
+import path (Rebuild fold), verification (replay equality).
+Full event sourcing not required — journal must rebuild decisions.
+-->
+# Event system — <SYSTEM_NAME> (export / import / verify)
+
+| Field | Meaning |
+|---|---|
+| `at` | event time (single clock source) |
+| `kind` | transition/decision verb from the glossary |
+| `job_id` / subject | unit of work (opaque ID; escape in URLs) |
+| `actor` | who acted (user/runner/system/scheduler) |
+| `detail` | kind-specific payload (enqueued = full record JSON) |
+
+## Export (current → portable records)
+<!-- endpoint/table/log source + record shape -->
+
+## Import (records → new state)
+<!-- fold semantics; side-effect-free; empty-target rule -->
+
+## Verify
+<!-- replay equality oracle; link verification.md -->
+
+<!-- OPTIONAL ANNEX — include only if the system has a journal/event log to export/replay. No journal → delete this file (record why in intent/). -->

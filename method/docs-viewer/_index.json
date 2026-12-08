@@ -1,0 +1,718 @@
+{
+  "root": "..",
+  "tree": [
+    {
+      "type": "dir",
+      "name": "method",
+      "children": [
+        {
+          "type": "dir",
+          "name": "01-requirements",
+          "children": [
+            {
+              "type": "file",
+              "name": "README.md",
+              "path": "method/01-requirements/README.md"
+            },
+            {
+              "type": "file",
+              "name": "requirements.md",
+              "path": "method/01-requirements/requirements.md"
+            }
+          ]
+        },
+        {
+          "type": "dir",
+          "name": "blueprint",
+          "children": [
+            {
+              "type": "dir",
+              "name": "03-implementation-rules",
+              "children": [
+                {
+                  "type": "file",
+                  "name": "AGENT-BRIEF.md",
+                  "path": "method/blueprint/03-implementation-rules/AGENT-BRIEF.md"
+                },
+                {
+                  "type": "file",
+                  "name": "AGENT-PROMPT.md",
+                  "path": "method/blueprint/03-implementation-rules/AGENT-PROMPT.md"
+                },
+                {
+                  "type": "file",
+                  "name": "build-test-fix.md",
+                  "path": "method/blueprint/03-implementation-rules/build-test-fix.md"
+                },
+                {
+                  "type": "file",
+                  "name": "persona-reviews.md",
+                  "path": "method/blueprint/03-implementation-rules/persona-reviews.md"
+                },
+                {
+                  "type": "file",
+                  "name": "processes.md",
+                  "path": "method/blueprint/03-implementation-rules/processes.md"
+                },
+                {
+                  "type": "file",
+                  "name": "rules.md",
+                  "path": "method/blueprint/03-implementation-rules/rules.md"
+                }
+              ]
+            },
+            {
+              "type": "dir",
+              "name": "04-modifications",
+              "children": [
+                {
+                  "type": "dir",
+                  "name": "templates",
+                  "children": [
+                    {
+                      "type": "file",
+                      "name": "modification.md",
+                      "path": "method/blueprint/04-modifications/templates/modification.md"
+                    }
+                  ]
+                },
+                {
+                  "type": "file",
+                  "name": "README.md",
+                  "path": "method/blueprint/04-modifications/README.md"
+                }
+              ]
+            },
+            {
+              "type": "dir",
+              "name": "intent",
+              "children": [
+                {
+                  "type": "file",
+                  "name": "README.md",
+                  "path": "method/blueprint/intent/README.md"
+                }
+              ]
+            },
+            {
+              "type": "file",
+              "name": "README.md",
+              "path": "method/blueprint/README.md"
+            }
+          ]
+        },
+        {
+          "type": "dir",
+          "name": "golden-rules",
+          "children": [
+            {
+              "type": "file",
+              "name": "README.md",
+              "path": "method/golden-rules/README.md"
+            }
+          ]
+        },
+        {
+          "type": "dir",
+          "name": "playbook-reverse-spec",
+          "children": [
+            {
+              "type": "dir",
+              "name": "templates",
+              "children": [
+                {
+                  "type": "file",
+                  "name": "decision-table.md",
+                  "path": "method/playbook-reverse-spec/templates/decision-table.md"
+                },
+                {
+                  "type": "file",
+                  "name": "investigation-log.md",
+                  "path": "method/playbook-reverse-spec/templates/investigation-log.md"
+                },
+                {
+                  "type": "file",
+                  "name": "probe-list.md",
+                  "path": "method/playbook-reverse-spec/templates/probe-list.md"
+                }
+              ]
+            },
+            {
+              "type": "file",
+              "name": "01-orient.md",
+              "path": "method/playbook-reverse-spec/01-orient.md"
+            },
+            {
+              "type": "file",
+              "name": "02-trace-flow.md",
+              "path": "method/playbook-reverse-spec/02-trace-flow.md"
+            },
+            {
+              "type": "file",
+              "name": "03-capture-behaviour.md",
+              "path": "method/playbook-reverse-spec/03-capture-behaviour.md"
+            },
+            {
+              "type": "file",
+              "name": "04-decision-table.md",
+              "path": "method/playbook-reverse-spec/04-decision-table.md"
+            },
+            {
+              "type": "file",
+              "name": "05-probe-edge-cases.md",
+              "path": "method/playbook-reverse-spec/05-probe-edge-cases.md"
+            },
+            {
+              "type": "file",
+              "name": "06-write-spec.md",
+              "path": "method/playbook-reverse-spec/06-write-spec.md"
+            },
+            {
+              "type": "file",
+              "name": "07-verify-against-original.md",
+              "path": "method/playbook-reverse-spec/07-verify-against-original.md"
+            },
+            {
+              "type": "file",
+              "name": "README.md",
+              "path": "method/playbook-reverse-spec/README.md"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "README.md",
+          "path": "method/README.md"
+        },
+        {
+          "type": "file",
+          "name": "REVIEWS.md",
+          "path": "method/REVIEWS.md"
+        },
+        {
+          "type": "file",
+          "name": "architecture-docs.md",
+          "path": "method/architecture-docs.md"
+        }
+      ]
+    },
+    {
+      "type": "dir",
+      "name": "warp-queue",
+      "children": [
+        {
+          "type": "dir",
+          "name": "01-spec",
+          "children": [
+            {
+              "type": "dir",
+              "name": "data",
+              "children": [
+                {
+                  "type": "file",
+                  "name": "README.md",
+                  "path": "warp-queue/01-spec/data/README.md"
+                }
+              ]
+            },
+            {
+              "type": "file",
+              "name": "architecture.md",
+              "path": "warp-queue/01-spec/architecture.md"
+            },
+            {
+              "type": "file",
+              "name": "event-system.md",
+              "path": "warp-queue/01-spec/event-system.md"
+            },
+            {
+              "type": "file",
+              "name": "logging.md",
+              "path": "warp-queue/01-spec/logging.md"
+            },
+            {
+              "type": "file",
+              "name": "requirements.md",
+              "path": "warp-queue/01-spec/requirements.md"
+            },
+            {
+              "type": "file",
+              "name": "verification.md",
+              "path": "warp-queue/01-spec/verification.md"
+            }
+          ]
+        },
+        {
+          "type": "dir",
+          "name": "02-project-plan",
+          "children": [
+            {
+              "type": "file",
+              "name": "project-plan.md",
+              "path": "warp-queue/02-project-plan/project-plan.md"
+            }
+          ]
+        },
+        {
+          "type": "dir",
+          "name": "03-implementation-rules",
+          "children": [
+            {
+              "type": "file",
+              "name": "README.md",
+              "path": "warp-queue/03-implementation-rules/README.md"
+            }
+          ]
+        },
+        {
+          "type": "dir",
+          "name": "archive",
+          "children": [
+            {
+              "type": "dir",
+              "name": "implementation-1",
+              "children": [
+                {
+                  "type": "file",
+                  "name": "README.md",
+                  "path": "warp-queue/archive/implementation-1/README.md"
+                }
+              ]
+            },
+            {
+              "type": "dir",
+              "name": "implementation-2",
+              "children": [
+                {
+                  "type": "file",
+                  "name": "README.md",
+                  "path": "warp-queue/archive/implementation-2/README.md"
+                }
+              ]
+            },
+            {
+              "type": "dir",
+              "name": "implementation-3",
+              "children": [
+                {
+                  "type": "file",
+                  "name": "PLAN.md",
+                  "path": "warp-queue/archive/implementation-3/PLAN.md"
+                },
+                {
+                  "type": "file",
+                  "name": "README.md",
+                  "path": "warp-queue/archive/implementation-3/README.md"
+                }
+              ]
+            },
+            {
+              "type": "dir",
+              "name": "implementation-4",
+              "children": [
+                {
+                  "type": "file",
+                  "name": "PLAN.md",
+                  "path": "warp-queue/archive/implementation-4/PLAN.md"
+                },
+                {
+                  "type": "file",
+                  "name": "README.md",
+                  "path": "warp-queue/archive/implementation-4/README.md"
+                }
+              ]
+            },
+            {
+              "type": "dir",
+              "name": "mock",
+              "children": [
+                {
+                  "type": "file",
+                  "name": "README.md",
+                  "path": "warp-queue/archive/mock/README.md"
+                }
+              ]
+            },
+            {
+              "type": "file",
+              "name": "README.md",
+              "path": "warp-queue/archive/README.md"
+            }
+          ]
+        },
+        {
+          "type": "dir",
+          "name": "docs",
+          "children": [
+            {
+              "type": "dir",
+              "name": "archive",
+              "children": [
+                {
+                  "type": "file",
+                  "name": "research-repo-README.md",
+                  "path": "warp-queue/docs/archive/research-repo-README.md"
+                }
+              ]
+            },
+            {
+              "type": "dir",
+              "name": "epics",
+              "children": [
+                {
+                  "type": "file",
+                  "name": "ticket-queue-replacement.md",
+                  "path": "warp-queue/docs/epics/ticket-queue-replacement.md"
+                }
+              ]
+            },
+            {
+              "type": "dir",
+              "name": "followups",
+              "children": [
+                {
+                  "type": "file",
+                  "name": "child-1.md",
+                  "path": "warp-queue/docs/followups/child-1.md"
+                },
+                {
+                  "type": "file",
+                  "name": "child-2.md",
+                  "path": "warp-queue/docs/followups/child-2.md"
+                },
+                {
+                  "type": "file",
+                  "name": "child-3.md",
+                  "path": "warp-queue/docs/followups/child-3.md"
+                },
+                {
+                  "type": "file",
+                  "name": "child-4.md",
+                  "path": "warp-queue/docs/followups/child-4.md"
+                },
+                {
+                  "type": "file",
+                  "name": "epic-ticket.md",
+                  "path": "warp-queue/docs/followups/epic-ticket.md"
+                }
+              ]
+            },
+            {
+              "type": "file",
+              "name": "current-flow.md",
+              "path": "warp-queue/docs/current-flow.md"
+            },
+            {
+              "type": "file",
+              "name": "design.md",
+              "path": "warp-queue/docs/design.md"
+            },
+            {
+              "type": "file",
+              "name": "merge-train-deep-dive.md",
+              "path": "warp-queue/docs/merge-train-deep-dive.md"
+            },
+            {
+              "type": "file",
+              "name": "pilot-shadow.md",
+              "path": "warp-queue/docs/pilot-shadow.md"
+            },
+            {
+              "type": "file",
+              "name": "report.md",
+              "path": "warp-queue/docs/report.md"
+            },
+            {
+              "type": "file",
+              "name": "user-guide.md",
+              "path": "warp-queue/docs/user-guide.md"
+            },
+            {
+              "type": "file",
+              "name": "warp-actions-architecture.md",
+              "path": "warp-queue/docs/warp-actions-architecture.md"
+            },
+            {
+              "type": "file",
+              "name": "warp-actions-specification.md",
+              "path": "warp-queue/docs/warp-actions-specification.md"
+            }
+          ]
+        },
+        {
+          "type": "dir",
+          "name": "findings",
+          "children": [
+            {
+              "type": "file",
+              "name": "README.md",
+              "path": "warp-queue/findings/README.md"
+            }
+          ]
+        },
+        {
+          "type": "dir",
+          "name": "implementation-5",
+          "children": [
+            {
+              "type": "dir",
+              "name": "intent",
+              "children": [
+                {
+                  "type": "file",
+                  "name": "ASSUMPTIONS.md",
+                  "path": "warp-queue/implementation-5/intent/ASSUMPTIONS.md"
+                },
+                {
+                  "type": "file",
+                  "name": "DECISIONS.md",
+                  "path": "warp-queue/implementation-5/intent/DECISIONS.md"
+                },
+                {
+                  "type": "file",
+                  "name": "README.md",
+                  "path": "warp-queue/implementation-5/intent/README.md"
+                }
+              ]
+            },
+            {
+              "type": "file",
+              "name": "PLAN.md",
+              "path": "warp-queue/implementation-5/PLAN.md"
+            },
+            {
+              "type": "file",
+              "name": "README.md",
+              "path": "warp-queue/implementation-5/README.md"
+            }
+          ]
+        },
+        {
+          "type": "dir",
+          "name": "intent",
+          "children": [
+            {
+              "type": "file",
+              "name": "README.md",
+              "path": "warp-queue/intent/README.md"
+            }
+          ]
+        },
+        {
+          "type": "dir",
+          "name": "synthetic",
+          "children": [
+            {
+              "type": "file",
+              "name": "README.md",
+              "path": "warp-queue/synthetic/README.md"
+            }
+          ]
+        },
+        {
+          "type": "dir",
+          "name": "thin-boy",
+          "children": [
+            {
+              "type": "dir",
+              "name": "01-spec",
+              "children": [
+                {
+                  "type": "dir",
+                  "name": "data",
+                  "children": [
+                    {
+                      "type": "file",
+                      "name": "README.md",
+                      "path": "warp-queue/thin-boy/01-spec/data/README.md"
+                    }
+                  ]
+                },
+                {
+                  "type": "file",
+                  "name": "architecture-extracted.md",
+                  "path": "warp-queue/thin-boy/01-spec/architecture-extracted.md"
+                },
+                {
+                  "type": "file",
+                  "name": "architecture-viewer.md",
+                  "path": "warp-queue/thin-boy/01-spec/architecture-viewer.md"
+                },
+                {
+                  "type": "file",
+                  "name": "architecture.md",
+                  "path": "warp-queue/thin-boy/01-spec/architecture.md"
+                },
+                {
+                  "type": "file",
+                  "name": "event-system.md",
+                  "path": "warp-queue/thin-boy/01-spec/event-system.md"
+                },
+                {
+                  "type": "file",
+                  "name": "requirements.md",
+                  "path": "warp-queue/thin-boy/01-spec/requirements.md"
+                }
+              ]
+            },
+            {
+              "type": "dir",
+              "name": "02-project-plan",
+              "children": [
+                {
+                  "type": "file",
+                  "name": "project-plan.md",
+                  "path": "warp-queue/thin-boy/02-project-plan/project-plan.md"
+                }
+              ]
+            },
+            {
+              "type": "dir",
+              "name": "03-implementation-rules",
+              "children": [
+                {
+                  "type": "file",
+                  "name": "AGENT-BRIEF.md",
+                  "path": "warp-queue/thin-boy/03-implementation-rules/AGENT-BRIEF.md"
+                },
+                {
+                  "type": "file",
+                  "name": "AGENT-PROMPT.md",
+                  "path": "warp-queue/thin-boy/03-implementation-rules/AGENT-PROMPT.md"
+                },
+                {
+                  "type": "file",
+                  "name": "build-test-fix.md",
+                  "path": "warp-queue/thin-boy/03-implementation-rules/build-test-fix.md"
+                },
+                {
+                  "type": "file",
+                  "name": "persona-reviews.md",
+                  "path": "warp-queue/thin-boy/03-implementation-rules/persona-reviews.md"
+                },
+                {
+                  "type": "file",
+                  "name": "processes.md",
+                  "path": "warp-queue/thin-boy/03-implementation-rules/processes.md"
+                },
+                {
+                  "type": "file",
+                  "name": "rules.md",
+                  "path": "warp-queue/thin-boy/03-implementation-rules/rules.md"
+                }
+              ]
+            },
+            {
+              "type": "dir",
+              "name": "04-modifications",
+              "children": [
+                {
+                  "type": "dir",
+                  "name": "templates",
+                  "children": [
+                    {
+                      "type": "file",
+                      "name": "modification.md",
+                      "path": "warp-queue/thin-boy/04-modifications/templates/modification.md"
+                    }
+                  ]
+                },
+                {
+                  "type": "file",
+                  "name": "0001-digest-pinning.md",
+                  "path": "warp-queue/thin-boy/04-modifications/0001-digest-pinning.md"
+                },
+                {
+                  "type": "file",
+                  "name": "0002-findings-priority-type.md",
+                  "path": "warp-queue/thin-boy/04-modifications/0002-findings-priority-type.md"
+                },
+                {
+                  "type": "file",
+                  "name": "0003-priorityof-defaults.md",
+                  "path": "warp-queue/thin-boy/04-modifications/0003-priorityof-defaults.md"
+                },
+                {
+                  "type": "file",
+                  "name": "0004-publisher-naming.md",
+                  "path": "warp-queue/thin-boy/04-modifications/0004-publisher-naming.md"
+                },
+                {
+                  "type": "file",
+                  "name": "0005-format-before-gr3-count.md",
+                  "path": "warp-queue/thin-boy/04-modifications/0005-format-before-gr3-count.md"
+                },
+                {
+                  "type": "file",
+                  "name": "0006-http-domain-surface-pins.md",
+                  "path": "warp-queue/thin-boy/04-modifications/0006-http-domain-surface-pins.md"
+                },
+                {
+                  "type": "file",
+                  "name": "0007-env-names-roster-replacement.md",
+                  "path": "warp-queue/thin-boy/04-modifications/0007-env-names-roster-replacement.md"
+                },
+                {
+                  "type": "file",
+                  "name": "0008-stuck-matching-partial-publish.md",
+                  "path": "warp-queue/thin-boy/04-modifications/0008-stuck-matching-partial-publish.md"
+                },
+                {
+                  "type": "file",
+                  "name": "0009-impl4-residual-pins.md",
+                  "path": "warp-queue/thin-boy/04-modifications/0009-impl4-residual-pins.md"
+                },
+                {
+                  "type": "file",
+                  "name": "README.md",
+                  "path": "warp-queue/thin-boy/04-modifications/README.md"
+                }
+              ]
+            },
+            {
+              "type": "dir",
+              "name": "intent",
+              "children": [
+                {
+                  "type": "file",
+                  "name": "ASSUMPTIONS.md",
+                  "path": "warp-queue/thin-boy/intent/ASSUMPTIONS.md"
+                },
+                {
+                  "type": "file",
+                  "name": "DECISIONS.md",
+                  "path": "warp-queue/thin-boy/intent/DECISIONS.md"
+                },
+                {
+                  "type": "file",
+                  "name": "README.md",
+                  "path": "warp-queue/thin-boy/intent/README.md"
+                }
+              ]
+            },
+            {
+              "type": "file",
+              "name": "README.md",
+              "path": "warp-queue/thin-boy/README.md"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "INVESTIGATION.md",
+          "path": "warp-queue/INVESTIGATION.md"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "README.md",
+      "path": "README.md"
+    },
+    {
+      "type": "file",
+      "name": "TUTORIAL.md",
+      "path": "TUTORIAL.md"
+    }
+  ]
+}

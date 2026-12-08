@@ -1,0 +1,22 @@
+<!--
+HOW TO FILL: logging contract for <SYSTEM_NAME>.
+Method: playbook 03-capture-behaviour (log gap list).
+Log every transition AND decision (incl. deferrals) with reason
+codes; then state how logs are USED: replay, derived findings,
+shadow-diff, incident ladder, forensics, metrics.
+OPTIONAL ANNEX — include when a logging contract materially differs from defaults; otherwise one paragraph in architecture.md suffices.
+Worked example: warp-queue/01-spec/logging.md in this repo.
+-->
+# Logging — <SYSTEM_NAME>
+
+## What to log
+<!-- structured record fields: at, kind, subject, actor,
+     from→to, reason (machine code), correlation. Append-only.
+     No secrets. Decisions logged even when state doesn't change. -->
+
+## How logs are used
+<!-- replay / findings / shadow-diff / ladder / forensics / metrics -->
+
+## Integrity
+<!-- injection-safe emit, allowlisted vocabularies, tamper-evidence
+     roadmap, no sampling of decisions, clock discipline -->

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "GR1-domain-purity",
+      "description": "Domain core imports no infrastructure: no HTTP, SQL, process execution, or filesystem access. World-changes are absorbed by adapters.",
+      "type": "forbidden_imports",
+      "path_glob": "**/domain/**/*.go",
+      "imports": [
+        "net/http",
+        "database/sql",
+        "os/exec",
+        "io/fs",
+        "\"os\"",
+        "net",
+        "syscall",
+        "plugin"
+      ]
+    },
+    {
+      "id": "GR2-one-store",
+      "description": "No external state encoding in the domain: queue state must not be encoded in labels/comments of external systems (the census/label-drift bug class).",
+      "type": "forbidden_text",
+      "path_glob": "**/domain/**/*.go",
+      "patterns": [
+        "train:queued",
+        "train:stalled",
+        "train:conflict"
+      ]
+    },
+    {
+      "id": "GR3-complexity-budget",
+      "description": "Domain core stays small: total non-test lines matching path_glob must not exceed the budget. Exceeding it requires deleting or merging equivalent mass (one-in-one-out). Count formatted source.",
+      "type": "total_lines",
+      "path_glob": "**/domain/**/*.go",
+      "max": 900
+    },
+    {
+      "id": "GR4-file-size",
+      "description": "No Go file over 900 lines (fleet file-length rule).",
+      "type": "max_file_lines",
+      "path_glob": "**/*.go",
+      "max": 900
+    },
+    {
+      "id": "GR5-publish-separation",
+      "description": "Runners never import a check publisher: submission and publication are separate actors (adversarial \u00a79-A2).",
+      "type": "forbidden_imports",
+      "path_glob": "**/runneragent/**/*.go",
+      "imports": [
+        "githubchecks"
+      ]
+    },
+    {
+      "id": "GR6-domain-tests",
+      "description": "Every domain package carries tests: mechanism changes land test-first (incident ladder).",
+      "type": "requires_sibling_test",
+      "path_glob": "**/domain/**/*.go"
+    }
+  ]
+}

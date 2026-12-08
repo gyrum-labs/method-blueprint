@@ -1,0 +1,105 @@
+# dev-environment — team spec, TDD, gates
+
+> **Template section `05-dev-environment`** — copied by `duplicate-project.py`
+> into each rebuild's root, then filled in there. **Permanent:** Jan persona
+> (`jan.md`, copied unchanged). **Example — replace with your own:**
+> gate commands (`<impl-dir>`), `<system-slug>` source references, and the
+> worked toolchain line. `runs/` evidence is per-project, not in this template.
+
+The whole dev-environment on one page. Intake: read `jan.md` if you're coding,
+run `bash dev-environment/check.sh --intake`. Delivery: `bash dev-environment/check.sh --delivery`
+plus a run record (`templates/run-record.md`).
+
+## Team — who can be used
+
+Modeled on `gyrum-labs/org-creator` (manifest roster + one `persona.md` per
+named staff member), scaled down: one roster table, one persona file, hats for
+the rest. Add a named member by adding a row + a persona file beside `jan.md`.
+
+| Member / hat | May be assigned | Must not | Persona |
+|---|---|---|---|
+| **Jan** (Staff Engineer) | Developer — implement, TDD | Verify own work | `jan.md` |
+| PM (hat) | Commission work, set criteria, accept verdict | Verify own commission | — (this page) |
+| Researcher (hat) | Probe prior art, recommend | Implement the thing probed | — |
+| Verifier (hat) | Own checks + per-criterion verdict | Fix code they are verifying | — |
+| Owner (human) | Architecture decisions | — | — |
+
+Rules:
+
+- **Jan is the only named persona.** PM/Researcher/Verifier are hats any
+  spawned agent/session may fill. Record the actor/session id in the run
+  record; **the Verifier session must differ from the Developer session** on
+  the same task ("the writer does not accept the chapter").
+- One Developer per task/tree at a time. Assign a Researcher only for a
+  standalone probe/recommendation — Jan already traces existing behaviour
+  as part of a coding task.
+- PM may also wear the Researcher hat on the same task, never Verifier for
+  their own commission. If the human owner is also PM, Owner decisions are
+  recorded as the Owner hat, separately from the PM brief.
+- Verifier's own checks live in `<impl-dir>/tests/verify/<task>_test.go`;
+  uncommitted probes are pasted verbatim into the run record. Never edit the
+  Developer's tests mid-verification.
+
+## TDD loop (Jan)
+
+1. Write the smallest failing test; run it (`go test ./<pkg>/ -run <Test> -v`
+   — the fast loop; no full-gate baseline required first). Confirm it fails
+   for the right reason.
+2. Implement; rerun the same test green.
+3. Refactor, then run the full suite/gates at delivery.
+
+Code comments: idiomatic Go package comments (purpose + why). The header
+block in `<impl-dir>/testsupport/events/` is an optional example,
+not a mandate for every file.
+
+## Gates
+
+Single source: `gates.json`; `check.sh` executes it (`--intake` / `--delivery`
+/ all), streams output, and logs to `runs/<timestamp>-gates.log`.
+
+- `--intake`: source-docs-contract (upstream clone uncorrupted)
+- `--delivery`: impl-smoke (gofmt, vet, `go test -count=1 ./...`, dependency DAG, CLI)
+  plus quality-budget gates (see `gates.json` descriptions): no panic/TODO,
+  ignored-error cap, file-size ratchet, coverage floor. Set each budget at
+  your measured day-one value, then ratchet **down** as you improve — the
+  descriptions name the debt each cap protects against. Add stack-specific
+  gates your instance needs (e.g. embedded-JS syntax check).
+
+Toolchain: latest Go is mandated and pinned in `<impl-dir>/go.mod`
+(`go 1.27` + `toolchain go1.27.4`); no separate gate needed.
+
+## Testing — events
+
+Harness: `<impl-dir>/testsupport/events/` (in-memory journal,
+idempotency-key receipts, cursor reads, strict fold/replay). Semantics live
+in its godoc — this page keeps only the case list. Step 2's SQLite store
+must match the same semantics.
+
+| Case | Test | Status |
+|---|---|---|
+| Append assigns sequences + receipt | `TestAppendAssignsSequencesAndReceipt` | ✅ |
+| Exact retry → original receipt, no duplicate | `TestExactRetryReturnsOriginalReceipt` | ✅ |
+| Cursor read | `TestReadAfterCursor` | ✅ |
+| Sequence gap / duplicate rejected | `TestFoldRejectsGapsAndDuplicates` | ✅ |
+| Replay rebuilds state | `TestReplayRebuildsStateFromStore` | ✅ |
+| Out-of-order facts (payload order) | — | TODO Step 3 (harness folds `FactMeta` only) |
+| Fold-vs-read disagreement | — | TODO Step 3 |
+| Receipt after restart (fresh store) | — | TODO Step 2/3 |
+
+## Handoff + verdict
+
+One run record per task (`templates/run-record.md`, filed in `runs/`):
+PM brief with criteria C1..Cn (expected results) → Developer TDD evidence →
+Verifier verdict per criterion from their own checks. Revision pin: git rev,
+or the gates-log id + manifest hash until this root is a git repo.
+
+## Layout
+
+```
+dev-environment/
+  README.md            # this page — the team spec
+  jan.md               # Jan, Staff Engineer persona (Developer)
+  gates.json + check.sh# structural gates, single source + runner
+  templates/run-record.md
+  runs/                # run records + gate logs (evidence, not spec)
+```

@@ -1,0 +1,22 @@
+<!--
+HOW TO FILL: project plan for <SYSTEM_NAME> — what gets created per
+phase, in what order, proven how (01-spec = what it is,
+03-implementation-rules = how to build). Method: playbook 06.
+No phase starts until the previous gate is evidenced.
+-->
+# Project plan — <SYSTEM_NAME> phase by phase
+
+| Phase | Creates (deliverables) | Through (tracker/tickets) | Exit gate (evidence) |
+|---|---|---|---|
+| 0 Freeze spec | spec pack + probe tickets | <!-- epic/tickets --> | zero *unflagged* guesses in FR rows |
+| 1 Shadow | shadow harness + first disagreement ledger entries | <!-- ticket --> | deterministic captures; ledger non-empty |
+| 2 Pilot | pilot deployment + scoped credential | <!-- ticket --> | exactly-one verdict incl. forced retry; replay equality |
+| 3 Canary | canary flag/config (one repo/unit) + rollback drill | <!-- ticket --> | quantitative thresholds from shadow data |
+| 4 Expand | per-unit rollout records | <!-- tickets --> | per-unit shadow→canary→full evidence |
+
+## Ticket map
+<!-- epic + per-phase tickets with IDs -->
+
+## Ownership & safety
+<!-- named owner per phase; rollback = flag to original;
+     bootstrap rule if this system replaces its own delivery path -->
