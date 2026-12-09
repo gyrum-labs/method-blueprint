@@ -6,9 +6,10 @@
 > gate commands (`<impl-dir>`), `<system-slug>` source references, and the
 > worked toolchain line. `runs/` evidence is per-project, not in this template.
 
-The whole dev-environment on one page. Intake: read `jan.md` if you're coding,
-run `bash dev-environment/check.sh --intake`. Delivery: `bash dev-environment/check.sh --delivery`
-plus a run record (`templates/run-record.md`).
+Read `jan.md` before coding. From the project root, run
+`bash 05-dev-environment/check.sh --intake` for intake. For delivery, run
+`bash 05-dev-environment/check.sh --delivery` and file a run record
+using `templates/run-record.md`.
 
 ## Team — who can be used
 
@@ -96,7 +97,7 @@ or the gates-log id + manifest hash until this root is a git repo.
 ## Layout
 
 ```
-dev-environment/
+05-dev-environment/
   README.md            # this page — the team spec
   jan.md               # Jan, Staff Engineer persona (Developer)
   gates.json + check.sh# structural gates, single source + runner

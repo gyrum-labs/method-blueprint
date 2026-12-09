@@ -18,9 +18,9 @@ python3 method/blueprint/duplicate-project.py <destination-dir> "<System Name>"
 # e.g. python3 method/blueprint/duplicate-project.py ../orders-rebuild "Orders"
 ```
 
-The script copies this tree to the destination, renames `*.tmpl` →
-`.md`, and substitutes `<SYSTEM_NAME>` / `<system-slug>`. Refuses to
-overwrite a non-empty destination.
+The script copies this tree to the destination, removes the
+`.tmpl` suffix from filenames, and substitutes `<SYSTEM_NAME>` and
+`<system-slug>`. It refuses non-empty destinations.
 
 ## What you get (numbered pack shape)
 

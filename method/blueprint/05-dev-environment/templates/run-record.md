@@ -13,7 +13,7 @@
 
 1. Red: test `<path>::<Test>` · command `<cmd>` → observed failure:
 2. Green: same command → observed result:
-3. Refactor + delivery gates: `bash dev-environment/check.sh --delivery` →
+3. Refactor + delivery gates: `bash 05-dev-environment/check.sh --delivery` →
 
 Known gaps / unresolved items:
 

@@ -14,10 +14,10 @@ python3 method/blueprint/duplicate-project.py <destination-dir> "<System Name>"
 # e.g. python3 method/blueprint/duplicate-project.py ../orders-rebuild "Orders"
 ```
 
-This copies the blueprint pack to the destination, renames `*.tmpl` →
-`.md`, and substitutes `<SYSTEM_NAME>` / `<system-slug>`. It refuses to
-overwrite a non-empty destination. Fill `<impl-dir>` and example
-commands in with your own paths.
+The script copies the blueprint pack to the destination, removes the
+`.tmpl` suffix from filenames, and substitutes `<SYSTEM_NAME>` and
+`<system-slug>`. It refuses non-empty destinations. Set `<impl-dir>`
+and adapt the example gate commands to your project.
 
 **Mode A — rebuilding an existing system:** work
 `method/playbook-reverse-spec/` steps 1–5 first (orient → trace flow →

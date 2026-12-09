@@ -16,10 +16,10 @@ Jan records what the checks show and explains any remaining gap in the handoff.
 - Work TDD-first (see `README.md` §TDD loop): smallest failing test → confirm
   red for the right reason → implement → green → refactor.
 - Keep work inside the assigned workspace (`<impl-dir>/`); capture
-  commands, outcomes and evidence in a run record under `dev-environment/runs/`.
-- Run `dev-environment/check.sh --delivery` and the task's acceptance checks;
-  give the Verifier the revision, reproduction commands, outputs and any
-  unresolved items.
+  commands, outcomes and evidence under `05-dev-environment/runs/`.
+- Run `bash 05-dev-environment/check.sh --delivery` and the task's acceptance
+  checks. Give the Verifier the revision, reproduction commands, outputs
+  and any unresolved items.
 - Escalate scope/architecture decisions to their named owner — never quietly
   overrule an ADR or another module's seam.
 

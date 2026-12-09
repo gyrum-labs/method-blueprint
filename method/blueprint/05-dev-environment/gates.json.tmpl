@@ -36,7 +36,7 @@
       "id": "coverage-floor",
       "when": "delivery",
       "description": "Per-package coverage floor (start 55% for Go; exclude types-only/facade packages by editing the awk filters). Raise as coverage improves; never lower to pass.",
-      "command": "cd <impl-dir> && go test ./... -cover 2>/dev/null | awk '/coverage: [0-9]/{p=$(NF-2); sub(/%/,\"\",p); if (index($0,\"/kernel\") || index($0,\"/apps/\")) next; if (p+0 < 55) {print \"below floor:\", $0; bad=1}} END{exit bad}'"
+      "command": "set -o pipefail; cd <impl-dir> && go test ./... -cover | awk '/coverage: [0-9]/{p=$(NF-2); sub(/%/,\"\",p); if (index($0,\"/kernel\") || index($0,\"/apps/\")) next; if (p+0 < 55) {print \"below floor:\", $0; bad=1}} END{exit bad}'"
     }
   ]
 }
