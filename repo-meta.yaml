@@ -1,0 +1,11 @@
+name: gyrum-labs/method-blueprint
+purpose: Provide reusable project templates, a reverse-spec playbook and local delivery gates for new projects and rebuilds.
+layer: tooling
+status: active
+owner: "@jonathanleahy"
+links:
+  - title: Project brief
+    url: https://github.com/gyrum-labs/method-blueprint/blob/main/brief.md
+  - title: Design and developer setup
+    url: https://github.com/gyrum-labs/method-blueprint/blob/main/docs/design-system.md
+test_cmd: "bash tests/blueprint.test.sh"

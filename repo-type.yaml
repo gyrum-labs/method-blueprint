@@ -1,0 +1,7 @@
+version: 1
+type: devtools
+tier: sandbox
+gates:
+  profile: standard
+  require:
+    - orientation-drift

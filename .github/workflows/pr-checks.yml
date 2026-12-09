@@ -1,0 +1,20 @@
+name: pr-checks
+
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  structural-checks:
+    runs-on: [self-hosted, linux, arm64]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run project tests
+        run: bash tests/blueprint.test.sh

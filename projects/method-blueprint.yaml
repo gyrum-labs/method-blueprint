@@ -1,0 +1,8 @@
+slug: method-blueprint
+name: Method Blueprint
+class: platform
+visibility: public
+lifecycle: building
+owner: "@jonathanleahy"
+repos:
+  - method-blueprint
