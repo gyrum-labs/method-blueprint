@@ -4,6 +4,7 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 python3 -B -m unittest discover -s method/golden-rules -p '*_test.py'
+python3 -B method/arch_extract_test.py
 
 scratch="$(mktemp -d)"
 trap 'rm -rf -- "$scratch"' EXIT

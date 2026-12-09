@@ -25,8 +25,9 @@ Package doc comments in Go are the extraction source — write them as:
 package domain
 ```
 
-Extractor reads: package doc (first block), import graph (internal
-edges), routes (HandleFunc / route-table / MethodConst shapes).
+The extractor reads the first package-comment paragraph, internal imports
+resolved against the Go module path, and routes from recognizable
+registrations and route tables.
 
 Visual GUI: `method/arch-gui.py <module>` renders a standalone
 C4-container-style page from the same extraction — dashed system
@@ -76,6 +77,8 @@ Less convention = more guessing = more drift risk.
 - Entrypoints under `cmd/<name>/` (become containers).
 - Routes declared detectably: `HandleFunc("METHOD /path")`, a
   `RouteInfo{Method, Path}` table, or `{http.MethodX, "/path"}` rows.
+- `HandleFunc("/path")` appears with a dash in the method column when
+  the handler selects the method.
 - Internal deps via module import paths (import graph).
 
 **Python (fallback path):**
